@@ -1,0 +1,23 @@
+{
+  "MULEX_NEOWS_WRATH.title": "Neow's Wrath",
+  "MULEX_NEOWS_WRATH.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} more damage for each time ANYONE lost HP this combat.",
+  "MULEX_LICHS_FAVOR.title": "Lich's Favor",
+  "MULEX_LICHS_FAVOR.description": "Lose {HpLoss:inverseDiff()} HP.\nAnother player gains {IntangiblePower:diff()} [gold]Intangible[/gold].",
+  "MULEX_WITCHCRAFT.title": "Witchcraft",
+  "MULEX_WITCHCRAFT.description": "Apply a random [gold]Enchantment[/gold] to each card in another player's [gold]hand[/gold].",
+  "MULEX_MISDIRECTION.title": "Misdirection",
+  "MULEX_MISDIRECTION.description": "Put up to {Cards:diff()} cards from your [gold]Draw Pile[/gold] into another player's [gold]Hand[/gold].",
+  "MULEX_MISDIRECTION.selectionScreenPrompt": "Choose cards to put into the other player's Hand.",
+  "MULEX_INCITE.title": "Incite",
+  "MULEX_INCITE.description": "Add [gold]Replay[/gold] {Replay:diff()} to a random card in another player's [gold]Hand[/gold].",
+  "MULEX_INSPIRE.title": "Inspire",
+  "MULEX_INSPIRE.description": "Another player draws {Cards:diff()} cards.",
+  "MULEX_SILK_THREADS.title": "Silk Threads",
+  "MULEX_SILK_THREADS.description": "Gain {Block:diff()} [gold]Block[/gold].\nIncrease this card's [gold]Block[/gold] by {Increase:diff()} this combat and give it to a random ally.",
+  "MULEX_SPLINTERS.title": "Splinters",
+  "MULEX_SPLINTERS.description": "[gold]Exhaust[/gold] another player's hand.\nDeal {Damage:diff()} damage to all enemies for each card exhausted this way.",
+  "MULEX_HOLD_THE_LINE.title": "Hold the Line",
+  "MULEX_HOLD_THE_LINE.description": "ALL allies gain {PlatingPower:diff()} [gold]Plating[/gold].\nALL enemies gain {StrengthPower:diff()} [gold]Strength[/gold].",
+  "MULEX_SAVIOR.title": "Savior",
+  "MULEX_SAVIOR.description": "Another player gains {RegenPower:diff()} [gold]Regen[/gold].\nCosts {Discount:diff()} less for every {MissingHp:diff()} HP you are missing."
+}

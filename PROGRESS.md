@@ -1,0 +1,36 @@
+# Progress
+
+## Cards
+
+- **Hold the Line** gives all allies Plating and all enemies Strength.
+- **Incite** adds Replay to a random eligible card in another player's hand.
+- **Inspire** lets another player draw three cards.
+- **Lich's Favor** costs the caster HP and gives another player Intangible.
+- **Misdirection** moves selected cards from your draw pile into another player's hand.
+- **Savior** gives another player Regen and costs less as you lose HP.
+- **Silk Threads** grants Block, increases its own Block for the combat, and passes to a random ally.
+- **Splinters** Exhausts another player's hand and damages all enemies for each card Exhausted.
+- **Witchcraft** applies a random Enchantment to each eligible card in another player's hand.
+
+## Relics
+
+- **Fine Parchment** copies a chosen card from your deck into each other player's deck on pickup.
+- **PineCone** gives a random ally Energy at the start of your turn and gives you Tender at the start of combat.
+- **Gift Box** gives each ally a random relic on pickup.
+- **Feeder** gives Regen to the living ally with the lowest current HP at the start of combat.
+- **Copper Ladle** fills every player's empty potion slots with random potions on pickup.
+- **Wild Berries** reduces every player's Max HP by 7 to a minimum of 1, then heals everyone to full on pickup.
+- **Slinky** enchants a chosen Attack or Skill in your deck with Bouncy on pickup.
+- **Shotgun Shell** replays every 24th Attack played by the team.
+- **Rusty Egg** enchants a chosen Attack in your deck with Reckless on pickup.
+
+## Neow
+
+- **Neow's Vengeance** is a positive option in multiplayer runs. It adds Neow's Wrath to your deck and tracks HP loss across both sides of each combat. Neow's Wrath costs 3 Energy, deals 24 damage plus 1 per HP loss instance this combat, previews its current damage, and gains Retain when upgraded.
+- **Gold Brick** gives every player 150 gold on pickup. The next shop the holder visits offers five fewer randomly chosen items.
+- **Neow's Bargain** costs its owner 23 Max HP on pickup, to a minimum of 1. Each player obtains three random Wax Relics. Every three completed combats, Bargain melts each player's leftmost unmelted Wax Relic if that player has no Toy Box.
+
+## Enchantments
+
+- **Bouncy** sends the played card to a random ally's draw pile.
+- **Reckless** triples the card's damage and deals 3 damage to a random living ally when played.
