@@ -18,7 +18,7 @@ The in-game Mods screen uses the Workshop artwork bundled in the PCK as `Multipl
 
 ## Relics
 
-- **Fine Parchment** copies a chosen card from your deck into each other player's deck on pickup.
+- **Fine Parchment** copies a chosen card from your deck into each other player's deck on pickup. Updated its relic artwork and in-game description in v0.0.3.
 - **PineCone** gives a random ally Energy at the start of your turn and gives you Tender at the start of combat.
 - **Gift Box** gives each ally a random relic on pickup.
 - **Feeder** gives Regen to the living ally with the lowest current HP at the start of combat.

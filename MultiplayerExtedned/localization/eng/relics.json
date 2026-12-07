@@ -9,7 +9,7 @@
   "MULEX_GOLD_BRICK.description": "Upon pickup, all players gain [blue]{Gold}[/blue] [gold]Gold[/gold]. The next shop you visit offers [blue]{ShopItemsRemoved}[/blue] fewer items.",
   "MULEX_GOLD_BRICK.flavor": "Worth its weight.",
   "MULEX_FINE_PARCHMENT.title": "Fine Parchment",
-  "MULEX_FINE_PARCHMENT.description": "Upon pickup, choose a card in your Deck. Each other player adds a copy of that card to their Deck.",
+  "MULEX_FINE_PARCHMENT.description": "Upon pickup choose a card in your deck. Allies receive a copy of it.",
   "MULEX_FINE_PARCHMENT.flavor": "Even the smallest stroke comes through.",
   "MULEX_FINE_PARCHMENT.selectionScreenPrompt": "Choose a card to copy for each ally.",
   "MULEX_PINECONE.title": "PineCone",
