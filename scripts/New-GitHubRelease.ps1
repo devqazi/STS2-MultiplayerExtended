@@ -23,6 +23,15 @@ try {
         }
         $head = git rev-parse HEAD
         if ($LASTEXITCODE -ne 0) { throw 'Could not resolve HEAD.' }
+        $defaultBranch = gh repo view $GitHubRepository --json defaultBranchRef --jq '.defaultBranchRef.name'
+        if ($LASTEXITCODE -ne 0 -or !$defaultBranch) {
+            throw 'Could not resolve the GitHub default branch.'
+        }
+        $branchRef = [uri]::EscapeDataString("refs/heads/$defaultBranch")
+        $latestCommit = gh api "repos/$GitHubRepository/commits/$branchRef" --jq '.sha'
+        if ($LASTEXITCODE -ne 0 -or $latestCommit -ne $head) {
+            throw "Release from the latest commit on GitHub's $defaultBranch branch."
+        }
         $remoteCommit = gh api "repos/$GitHubRepository/commits/$tag" --jq '.sha'
         if ($LASTEXITCODE -ne 0 -or $remoteCommit -ne $head) {
             throw "Push tag $tag pointing to HEAD before creating the draft."
