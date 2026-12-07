@@ -3,7 +3,7 @@
   "name": "Multiplayer Extended",
   "author": "Sayam Qazi",
   "description": "Nine multiplayer-only colorless cards for Slay the Spire 2, built around helping allies and sharing cards.",
-  "version": "v0.0.5",
+  "version": "v0.0.6",
   "min_game_version": "0.107.1",
   "has_pck": true,
   "has_dll": true,
