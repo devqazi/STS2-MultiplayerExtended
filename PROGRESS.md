@@ -1,5 +1,9 @@
 # Progress
 
+
+## Mod packaging
+
+The in-game Mods screen uses the Workshop artwork bundled in the PCK as `MultiplayerExtedned/mod_image.png`.
 ## Cards
 
 - **Hold the Line** gives all allies Plating and all enemies Strength.
