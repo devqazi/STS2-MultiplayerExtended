@@ -11,3 +11,4 @@ packages/
 *.user
 Directory.Build.props
 /art-sources/
+/mod-uploader.log
