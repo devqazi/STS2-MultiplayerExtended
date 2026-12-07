@@ -21,8 +21,8 @@ The in-game Mods screen uses the Workshop artwork bundled in the PCK as `Multipl
 - **Fine Parchment** copies a chosen card from your deck into each other player's deck on pickup. Updated its relic artwork and in-game description in v0.0.3.
 - **PineCone** gives a random ally Energy at the start of your turn and gives you Tender at the start of combat.
 - **Gift Box** gives each ally a random relic on pickup.
-- **Feeder** gives Regen to the living ally with the lowest current HP at the start of combat.
-- **Copper Ladle** fills every player's empty potion slots with random potions on pickup.
+- **Feeder** gives Regen to the living ally with the lowest current HP at the start of combat. Its updated icon has a 10-pixel outer outline.
+- **Copper Ladle** fills every player's empty potion slots with random potions on pickup. Its updated icon has a 10-pixel outer outline.
 - **Wild Berries** reduces every player's Max HP by 7 to a minimum of 1, then heals everyone to full on pickup.
 - **Slinky** enchants a chosen Attack or Skill in your deck with Bouncy on pickup.
 - **Shotgun Shell** replays every 24th Attack played by the team.
