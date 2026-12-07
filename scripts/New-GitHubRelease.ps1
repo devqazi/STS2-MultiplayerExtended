@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$GitHubRepository
+    [string]$GitHubRepository,
+    [string]$WorkshopSettingsPath = 'D:/tools/ModUploader-win-x64/MultiplayerExtended/workshop.json'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,7 +14,7 @@ try {
     if ($manifest.id -cne $modId -or $manifest.version -cnotmatch '^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
         throw "Expected $modId and a version such as v0.0.2 in the manifest."
     }
-    $tag = 'v' + $manifest.version.TrimStart('v')
+    $tag = 'v-' + $manifest.version.TrimStart('v')
 
     if ($GitHubRepository) {
         Get-Command gh -ErrorAction Stop | Out-Null
@@ -80,29 +81,24 @@ try {
     if ($GitHubRepository) {
         $releaseArgs = @('release', 'create', $tag, $asset, '--repo', $GitHubRepository,
             '--draft', '--verify-tag', '--title', "Multiplayer Extended $tag")
-        $published = gh api --paginate "repos/$GitHubRepository/releases" --jq '.[] | select(.draft == false and .published_at != null) | [.published_at, .tag_name] | @tsv'
-        if ($LASTEXITCODE -ne 0) { throw 'Could not list published GitHub releases.' }
-        $latest = $published | Sort-Object -Descending | Select-Object -First 1
-        $range = 'HEAD'
-        if ($latest) {
-            $previousTag = ($latest -split "`t", 2)[1]
-            git merge-base --is-ancestor "refs/tags/$previousTag" HEAD
-            if ($LASTEXITCODE -ne 0) {
-                throw "Previous release tag $previousTag must be in the local build history. Fetch tags and check the release commit."
-            }
-            $range = "refs/tags/$previousTag..HEAD"
+        $workshop = Get-Content -Raw -LiteralPath $WorkshopSettingsPath | ConvertFrom-Json
+        if ([string]::IsNullOrWhiteSpace($workshop.changeNote)) {
+            throw 'Add the player-facing changes to the staged Workshop change note.'
         }
-        $commits = git log '--format=- %s (%h)' $range
-        if ($LASTEXITCODE -ne 0) { throw 'Could not read release commits.' }
-
-        $notes = @('## Commits', '')
-        if ($commits) {
-            $notes += $commits
-        } else {
-            $notes += 'No commits since the previous release.'
+        $workshopManifestPath = Join-Path (Split-Path -Parent (Resolve-Path -LiteralPath $WorkshopSettingsPath).Path) "content/$modId.json"
+        $workshopManifest = Get-Content -Raw -LiteralPath $workshopManifestPath | ConvertFrom-Json
+        if ($workshopManifest.id -cne $modId -or $workshopManifest.version -cne $manifest.version) {
+            throw 'Stage the same mod version for Steam Workshop before using its change note.'
         }
+        $notes = @(
+            'Extract the `MultiplayerExtedned` folder into your Slay the Spire 2 `mods` directory.'
+            ''
+            '## Changes'
+            ''
+            $workshop.changeNote.Trim()
+        )
         $draftNotes = Join-Path $stage 'release-notes.md'
-        Set-Content -LiteralPath $draftNotes -Value $notes -Encoding UTF8
+        [IO.File]::WriteAllLines($draftNotes, $notes)
         $releaseArgs += @('--notes-file', $draftNotes)
         gh @releaseArgs
         if ($LASTEXITCODE -ne 0) { throw "GitHub draft creation failed. The ZIP is available at $asset." }
