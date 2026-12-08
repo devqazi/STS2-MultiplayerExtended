@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dahbiyyqcv2x5"
-path="res://.godot/imported/shotgun_shell.png-7051922da79d03efe2f1d556e6a1ce86.ctex"
+uid="uid://8wtmlms4bry8"
+path="res://.godot/imported/matchsticks.png-b365ff1442c5bf4a729f80fbebd3910e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://MultiplayerExtedned/images/relics/shotgun_shell.png"
-dest_files=["res://.godot/imported/shotgun_shell.png-7051922da79d03efe2f1d556e6a1ce86.ctex"]
+source_file="res://MultiplayerExtedned/images/relics/matchsticks.png"
+dest_files=["res://.godot/imported/matchsticks.png-b365ff1442c5bf4a729f80fbebd3910e.ctex"]
 
 [params]
 

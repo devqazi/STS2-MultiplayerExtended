@@ -22,13 +22,15 @@ Refreshed the icons for Fine Parchment, Gold Brick, Neow's Bargain, and Neow's V
 
 - **Fine Parchment** copies a chosen card from your deck into each other player's deck on pickup. Updated its relic artwork and in-game description in v0.0.3.
 - **PineCone** gives a random ally Energy at the start of your turn and gives you Tender at the start of combat.
-- **Gift Box** gives each ally a random relic on pickup.
+- **Gift Box** gives each ally a random relic on pickup and uses a red gift box icon with a black outline.
 - **Feeder** gives Regen to the living ally with the lowest current HP at the start of combat. Its updated icon has a 10-pixel outer outline.
 - **Copper Ladle** fills every player's empty potion slots with random potions on pickup. Its updated icon has a 10-pixel outer outline.
 - **Wild Berries** reduces every player's Max HP by 7 to a minimum of 1, then heals everyone to full on pickup.
 - **Slinky** enchants a chosen Attack or Skill in your deck with Bouncy on pickup.
-- **Shotgun Shell** replays every 24th Attack played by the team.
+- **Shotgun Shell** replays every 24th Attack played by the team and uses a geometric red shell icon with a black outline.
 - **Rusty Egg** enchants a chosen Attack in your deck with Reckless on pickup.
+- **Pliers** is a multiplayer Shop relic that gives its owner 2 Strength each time another player loses more than 12 HP from a single hit.
+- **Matchsticks** is a multiplayer Shop relic that counts card plays across all allies, excluding its owner. Every 12th ally play adds a copy to the owner's hand that costs 1 less Energy for the combat.
 
 ## Neow
 

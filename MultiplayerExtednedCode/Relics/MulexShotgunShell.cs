@@ -9,7 +9,7 @@ namespace MultiplayerExtedned.MultiplayerExtednedCode.Relics;
 
 public sealed class MulexShotgunShell : RelicModel
 {
-    private const string ArtPath = "res://MultiplayerExtedned/images/relics/shotgun_shell.png";
+    private const string ArtPath = "res://MultiplayerExtedned/images/relics/shotgun_shell_icon.png";
     private const int AttacksPerReplay = 24;
 
     public override RelicRarity Rarity => RelicRarity.Shop;
