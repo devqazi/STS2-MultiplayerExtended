@@ -37,7 +37,7 @@ Refreshed the icons for Fine Parchment, Gold Brick, Neow's Bargain, and Neow's V
 
 - **Neow's Vengeance** is a positive option in multiplayer runs. It adds Neow's Wrath to your deck and tracks HP loss across both sides of each combat. Neow's Wrath costs 3 Energy, deals 24 damage plus 1 per HP loss instance this combat, previews its current damage, and gains Retain when upgraded.
 - **Gold Brick** gives every player 150 gold on pickup. The next shop the holder visits offers five fewer randomly chosen items.
-- **Neow's Bargain** costs its owner 23 Max HP on pickup, to a minimum of 1. Each player obtains three random Wax Relics. Every three completed combats, Bargain melts each player's leftmost unmelted Wax Relic if that player has no Toy Box.
+- **Neow's Bargain** is a positive option in multiplayer runs. Upon pickup, gain 25 Gold. Other players gain 2 random relics.
 
 ## Enchantments
 

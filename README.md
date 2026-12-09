@@ -35,7 +35,7 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 ## Neow options
 
 - **Gold Brick** gives every player 150 Gold on pickup. The next shop you visit offers five fewer randomly chosen items.
-- **Neow's Bargain** costs you 23 Max HP on pickup, to a minimum of 1, and gives each player three random Wax Relics. Every three completed combats, the leftmost unmelted Wax Relic melts for each player without a Toy Box.
+- **Neow's Bargain** is a positive option in multiplayer runs. Upon pickup, gain 25 Gold. Other players gain 2 random relics.
 - **Neow's Vengeance** adds **Neow's Wrath** to your deck. This 3-Energy Attack deals 24 damage plus 1 for each time anyone lost HP that combat. Upgrading it adds Retain.
 
 ## Enchantments

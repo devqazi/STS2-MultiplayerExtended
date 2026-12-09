@@ -3,12 +3,9 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Factories;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
-using MegaCrit.Sts2.Core.Models.Relics;
-using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
@@ -16,11 +13,11 @@ namespace MultiplayerExtedned.MultiplayerExtednedCode.Relics;
 
 public sealed class MulexCuriousBigBox : RelicModel
 {
-    private const int MaxHpLoss = 23;
-    private const int RelicsPerPlayer = 3;
-    private const int CombatsPerMelt = 3;
+    private const int PickupGold = 25;
+    private const int RelicsPerPlayer = 2;
     private const string ArtPath = "res://MultiplayerExtedned/images/relics/neows_bargain.png";
 
+    // Retained for runs saved with the original Wax Relic effect.
     [SavedProperty]
     public int CombatsSeen { get; set; }
 
@@ -30,46 +27,26 @@ public sealed class MulexCuriousBigBox : RelicModel
     protected override string PackedIconOutlinePath => ArtPath;
     protected override string BigIconPath => ArtPath;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new MaxHpVar(MaxHpLoss), new DynamicVar("Relics", RelicsPerPlayer)];
+        [new GoldVar(PickupGold), new DynamicVar("Relics", RelicsPerPlayer)];
 
     protected override bool IsAllowedInternal(IRunState runState) => runState.Players.Count > 1;
 
     public override async Task AfterObtained()
     {
-        int maxHpLoss = Math.Clamp(Owner.Creature.MaxHp - 1, 0, MaxHpLoss);
-        if (maxHpLoss > 0)
-            await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner.Creature, maxHpLoss, null);
+        await PlayerCmd.GainGold(PickupGold, Owner);
 
-        foreach (var player in Owner.RunState.Players)
+        foreach (var player in Owner.RunState.Players.Where(player => player != Owner))
         {
             for (int i = 0; i < RelicsPerPlayer; i++)
             {
-                var relic = RelicFactory.PullNextRelicForRewardFromFront(player).ToMutable();
-                relic.IsWax = true;
-                await RelicCmd.Obtain(relic, player);
+                var relic = RelicFactory.PullNextRelicForRewardFromFront(player);
+                await RelicCmd.Obtain(relic.ToMutable(), player);
             }
-        }
-    }
-
-    public override async Task AfterCombatEnd(CombatRoom room)
-    {
-        CombatsSeen++;
-        if (CombatsSeen % CombatsPerMelt != 0)
-            return;
-
-        foreach (var player in Owner.RunState.Players)
-        {
-            if (player.Relics.OfType<ToyBox>().Any())
-                continue;
-
-            var waxRelic = player.Relics.FirstOrDefault(relic => relic is { IsWax: true, IsMelted: false });
-            if (waxRelic != null)
-                await RelicCmd.Melt(waxRelic);
         }
     }
 }
 
-[HarmonyPatch(typeof(Neow), "CurseOptions", MethodType.Getter)]
+[HarmonyPatch(typeof(Neow), "PositiveOptions", MethodType.Getter)]
 internal static class CuriousBigBoxNeowPoolPatch
 {
     [HarmonyPostfix]
