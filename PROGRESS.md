@@ -30,7 +30,8 @@ Refreshed the icons for Fine Parchment, Gold Brick, Neow's Bargain, and Neow's V
 - **Shotgun Shell** replays every 24th Attack played by the team and uses a geometric red shell icon with a black outline.
 - **Rusty Egg** enchants a chosen Attack in your deck with Reckless on pickup.
 - **Pliers** is a multiplayer Shop relic that gives its owner 2 Strength each time another player loses more than 12 HP from a single hit.
-- **Matchsticks** is a multiplayer Shop relic that counts card plays across all allies, excluding its owner. Every 12th ally play adds a copy to the owner's hand that costs 1 less Energy for the combat.
+- **Matchsticks** is a multiplayer Shop relic that grants 1 Strength per 3 cards exhausted by allies this combat while its owner has less than 25 HP. Ally exhausts count throughout combat, and healing to 25 HP removes the bonus.
+- **Ash Mortar** is a multiplayer Shop relic that makes a random card in its owner's hand free for the turn each time an ally exhausts 3 cards in one turn. Allies track progress separately, each triggering counter resets at 3, and the display shows the highest count.
 
 ## Neow
 

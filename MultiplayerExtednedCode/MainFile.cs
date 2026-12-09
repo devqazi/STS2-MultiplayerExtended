@@ -39,6 +39,7 @@ public partial class MainFile : Node
         ModHelper.AddModelToPool<SharedRelicPool, MulexRustyEgg>();
         ModHelper.AddModelToPool<SharedRelicPool, MulexPliers>();
         ModHelper.AddModelToPool<SharedRelicPool, MulexMatchsticks>();
+        ModHelper.AddModelToPool<SharedRelicPool, MulexAshMortar>();
         ModHelper.AddModelToPool<EventRelicPool, MulexGoldBrick>();
         ModHelper.AddModelToPool<EventRelicPool, MulexCuriousBigBox>();
         ModHelper.AddModelToPool<EventRelicPool, MulexNeowsVengeance>();
