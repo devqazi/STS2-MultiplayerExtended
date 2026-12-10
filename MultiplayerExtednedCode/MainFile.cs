@@ -43,6 +43,7 @@ public partial class MainFile : Node
         ModHelper.AddModelToPool<EventRelicPool, MulexGoldBrick>();
         ModHelper.AddModelToPool<EventRelicPool, MulexCuriousBigBox>();
         ModHelper.AddModelToPool<EventRelicPool, MulexNeowsVengeance>();
+        ModHelper.AddModelToPool<EventRelicPool, MulexThreeLeafClover>();
         Harmony harmony = new(ModId);
         harmony.PatchAll();
         Logger.Info("MultiplayerExtedned: Harmony patches applied.");

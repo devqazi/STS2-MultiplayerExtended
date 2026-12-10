@@ -3,7 +3,7 @@
   "name": "Multiplayer Extended",
   "author": "Sayam Qazi",
   "description": "Multiplayer-only colorless cards, Shop relics, and Neow options for Slay the Spire 2 co-op.",
-  "version": "v0.0.10",
+  "version": "v0.0.12",
   "min_game_version": "0.107.1",
   "has_pck": true,
   "has_dll": true,

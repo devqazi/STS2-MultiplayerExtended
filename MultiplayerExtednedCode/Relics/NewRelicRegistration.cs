@@ -18,6 +18,7 @@ internal static class NewRelicRegistration
         ModelDb.Inject(typeof(MulexGoldBrick));
         ModelDb.Inject(typeof(MulexCuriousBigBox));
         ModelDb.Inject(typeof(MulexNeowsVengeance));
+        ModelDb.Inject(typeof(MulexThreeLeafClover));
         ModelDb.Inject(typeof(MulexBouncy));
         ModelDb.Inject(typeof(MulexReckless));
     }

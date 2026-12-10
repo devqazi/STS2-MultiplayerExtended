@@ -1,6 +1,6 @@
 # Multiplayer Extended
 
-Multiplayer Extended is a Slay the Spire 2 co-op mod that adds nine multiplayer-only colorless cards, eleven shared-pool relics, and three Neow options.
+Multiplayer Extended is a Slay the Spire 2 co-op mod that adds nine multiplayer-only colorless cards, eleven shared-pool relics, and four Neow options.
 
 ## Installation
 
@@ -34,6 +34,7 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 
 ## Neow options
 
+- **Three Leaf Clover** is a positive option in multiplayer runs. Every third question-mark room the team enters is a Treasure Chest. The count carries across acts, and extra copies have no additional effect.
 - **Gold Brick** gives every player 150 Gold on pickup. The next shop you visit offers five fewer randomly chosen items.
 - **Neow's Bargain** is a positive option in multiplayer runs. Upon pickup, gain 25 Gold. Other players gain 2 random relics.
 - **Neow's Vengeance** adds **Neow's Wrath** to your deck. This 3-Energy Attack deals 24 damage plus 1 for each time anyone lost HP that combat. Upgrading it adds Retain.
