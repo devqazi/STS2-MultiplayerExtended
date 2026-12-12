@@ -34,7 +34,7 @@ public sealed class MulexPliers : RelicModel
         // This hook receives each resolved hit, including hits that kill the target.
         if (!CombatManager.Instance.IsInProgress || !owner.IsAlive || target == owner ||
             !target.IsPlayer || target.Side != owner.Side ||
-            result.UnblockedDamage <= DynamicVars[DamageThreshold].BaseValue)
+            result.UnblockedDamage < DynamicVars[DamageThreshold].BaseValue)
             return;
 
         Flash();

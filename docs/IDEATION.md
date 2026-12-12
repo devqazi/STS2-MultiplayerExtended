@@ -10,12 +10,6 @@ All players see a pile of 600 gold. Each player secretly chooses **Split** or **
 - If everyone chooses **Steal**, nobody gets gold.
 - If the choices are mixed, divide the gold equally among the players who chose **Steal**. Players who chose **Split** get nothing.
 
-**Card Wheel**
-
-The party enters a mysterious dark room, grows dizzy, and collapses. They wake up bound to chairs around a round table.
-
-One random non-starter card is taken from each player's deck. Each card's artwork appears on a slice of a spinning wheel, with player portraits positioned around its edge. When the wheel stops, each card moves into the deck of the player whose portrait it lands on.
-
 # Relics
 
 **Fine Parchment** (Shop)

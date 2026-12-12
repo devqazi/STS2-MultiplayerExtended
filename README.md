@@ -26,7 +26,7 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 - **Gift Box** gives each ally a random relic on pickup.
 - **Matchsticks** counts card plays across all allies. Every 12th ally play adds a copy of that card to your hand. The copy costs 1 less Energy for the combat.
 - **PineCone** gives a random ally 2 Energy at the start of your turn and gives you 1 Tender at the start of combat.
-- **Pliers** gives you 2 Strength each time an ally takes more than 12 damage from a single hit after Block.
+- **Pliers** gives you 2 Strength each time an ally takes 12 or more unblocked damage from a single hit.
 - **Rusty Egg** enchants a chosen Attack in your deck with Reckless on pickup.
 - **Shotgun Shell** plays every 24th Attack the team plays one extra time.
 - **Slinky** enchants a chosen Attack or Skill in your deck with Bouncy on pickup.

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$GitHubRepository,
-    [string]$WorkshopSettingsPath = 'D:/tools/ModUploader-win-x64/MultiplayerExtended/workshop.json'
+    [string]$WorkshopSettingsPath = (Join-Path $PSScriptRoot '../workshop/workshop.json')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,7 +45,7 @@ try {
     dotnet publish "$modId.csproj" -c Release "-p:ModsPath=$stage/"
     if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 
-    $modDir = Join-Path $stage $modId
+    $modDir = Join-Path $repoRoot 'workshop/content'
     $pack = Join-Path $modDir "$modId.pck"
     foreach ($extension in 'dll', 'pck', 'json') {
         $file = Get-Item -LiteralPath (Join-Path $modDir "$modId.$extension")
@@ -56,16 +56,20 @@ try {
         throw 'The Godot pack is missing the imported in-game mod image.'
     }
 
-    $packageRoot = Join-Path $stage 'archive'
-    $packageMod = Join-Path $packageRoot $modId
-    New-Item -ItemType Directory -Path $packageMod -Force | Out-Null
-    foreach ($extension in 'dll', 'pck', 'json') {
-        Copy-Item -LiteralPath (Join-Path $modDir "$modId.$extension") -Destination $packageMod
-    }
     $asset = Join-Path $outputDir "$modId-$tag.zip"
     New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
-    Compress-Archive -LiteralPath $packageMod -DestinationPath $asset -Force
     Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::Open((Join-Path $stage 'package.zip'), 'Create')
+    try {
+        foreach ($extension in 'dll', 'pck', 'json') {
+            $name = "$modId.$extension"
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive, (Join-Path $modDir $name), "$modId/$name")
+        }
+    } finally {
+        $archive.Dispose()
+    }
+    Move-Item -LiteralPath (Join-Path $stage 'package.zip') -Destination $asset -Force
     $zip = [IO.Compression.ZipFile]::OpenRead($asset)
     try {
         $entries = $zip.Entries | Where-Object Name | ForEach-Object { $_.FullName.Replace('\', '/') }

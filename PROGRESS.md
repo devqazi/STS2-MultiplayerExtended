@@ -29,7 +29,7 @@ Refreshed the icons for Fine Parchment, Gold Brick, Neow's Bargain, and Neow's V
 - **Slinky** enchants a chosen Attack or Skill without Exhaust in your deck with Bouncy on pickup. Its redrawn steel-blue icon uses tightly stacked coils with smooth edges.
 - **Shotgun Shell** replays every 24th Attack played by the team and uses a geometric red shell icon with a black outline.
 - **Rusty Egg** enchants a chosen Attack in your deck with Reckless on pickup. It uses the updated rusted-metal icon.
-- **Pliers** is a multiplayer Shop relic that gives its owner 2 Strength each time another player loses more than 12 HP from a single hit.
+- **Pliers** is a multiplayer Shop relic that gives its owner 2 Strength each time an ally takes 12 or more unblocked damage from a single hit.
 - **Matchsticks** is a multiplayer Shop relic that grants 1 Strength per 3 cards exhausted by allies this combat while its owner has less than 25 HP. Ally exhausts count throughout combat, and healing to 25 HP removes the bonus.
 - **Ash Mortar** is a multiplayer Shop relic that makes a random card in its owner's hand free for the turn each time an ally exhausts 3 cards in one turn. Allies track progress separately, each triggering counter resets at 3, and the display shows the highest count.
 

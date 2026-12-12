@@ -5,6 +5,7 @@ bin/
 .idea/
 .vs/
 publish/
+/workshop/content/
 Properties/
 packages/
 .editorconfig
