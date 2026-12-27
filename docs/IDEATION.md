@@ -18,23 +18,23 @@ Upon pickup, choose a card in your deck. Each other player adds a copy of it to 
 
 **Gift Box** (Shop)
 
-Upon pickup, each ally receives a random relic.
+Upon pickup, the ally with the least Gold obtains 3 random relics.
 
 **Copper Ladle** (Shop)
 
-Upon pickup, fill every player's empty potion slots with random potions.
+Lose a potion slot. Fill everyone's empty potion slots with Entropic Brew.
 
 **Feeder** (Shop)
 
-At the start of combat, the living ally with the lowest current HP gains 3 Regen.
+At the start of combat, Player with least amount of HP gains 3 Regen.
 
 **PineCone** (Shop)
 
-At the start of your turn, a random ally gains 2 Energy. At the start of combat, gain 1 Tender.
+At the start of your turn gain 3 Poison and all players gain 1 energy.
 
 **Wild Berries** (Shop)
 
-Upon pickup, every player loses 7 Max HP, to a minimum of 1 Max HP, then heals to full.
+Upon pickup lose 12 Max HP, then everyone heals to full.
 
 **Slinky** (Shop)
 
@@ -46,7 +46,7 @@ Every 24th Attack played by the team is played an extra time.
 
 **Rusty Egg** (Shop)
 
-Upon pickup, enchant an Attack with Reckless. It deals triple damage. When played, a random living ally takes 3 damage.
+Upon pickup, enchant an Attack with Reckless. This card's attack damage is tripled. A random enemy performs its intent immediately.
 # Neow Additions
 
 ## Neows Gold Tooth

@@ -1,5 +1,4 @@
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -20,18 +19,15 @@ public sealed class MulexReckless : EnchantmentModel
     public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var owner = cardPlay.Player;
-        var caster = owner.Creature;
-        if (caster.CombatState is not { } combat)
+        if (owner.Creature.CombatState is not { } combat)
             return;
 
-        var allies = combat.GetTeammatesOf(caster)
-            .Where(creature => creature != caster && creature.IsAlive && creature.IsPlayer)
-            .ToArray();
-        if (allies.Length == 0)
+        var enemies = combat.HittableEnemies;
+        if (enemies.Count == 0)
             return;
 
-        var ally = owner.RunState.Rng.CombatTargets.NextItem(allies)!;
-        await CreatureCmd.Damage(choiceContext, ally, 3m, ValueProp.Unpowered, caster);
+        var enemy = owner.RunState.Rng.CombatTargets.NextItem(enemies)!;
+        await enemy.Monster!.PerformMove();
     }
 }
 

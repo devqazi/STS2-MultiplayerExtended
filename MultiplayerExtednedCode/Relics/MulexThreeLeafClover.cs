@@ -1,12 +1,16 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
-using MegaCrit.Sts2.Core.Odds;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -14,7 +18,7 @@ namespace MultiplayerExtedned.MultiplayerExtednedCode.Relics;
 
 public sealed class MulexThreeLeafClover : RelicModel
 {
-    private const int RoomsPerChest = 3;
+    private const int BonusGold = 50;
     private const string ArtPath = "res://MultiplayerExtedned/images/relics/three_leaf_clover.png";
 
     public override RelicRarity Rarity => RelicRarity.Ancient;
@@ -24,41 +28,34 @@ public sealed class MulexThreeLeafClover : RelicModel
 
     protected override bool IsAllowedInternal(IRunState runState) => runState.Players.Count > 1;
 
-    internal static bool IsChestDue(IRunState runState)
-    {
-        // The incoming map point is recorded after the roll. History is shared and saved across acts.
-        int visitedUnknownRooms = runState.MapPointHistory.Sum(
-            act => act.Count(entry => entry.MapPointType == MapPointType.Unknown));
-        return (visitedUnknownRooms + 1) % RoomsPerChest == 0
-            && runState.IterateHookListeners(null).OfType<MulexThreeLeafClover>().Any();
-    }
-}
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<VulnerablePower>()];
 
-[HarmonyPatch(typeof(Hook), nameof(Hook.ModifyUnknownMapPointRoomTypes))]
-internal static class ThreeLeafCloverRoomTypesPatch
-{
-    private static readonly IReadOnlySet<RoomType> TreasureOnly = new HashSet<RoomType> { RoomType.Treasure };
+    private bool IsUnknownRoom => Owner.RunState.CurrentMapPoint?.PointType == MapPointType.Unknown;
 
-    [HarmonyPostfix]
-    private static void GuaranteeTreasure(IRunState runState, ref IReadOnlySet<RoomType> __result)
+    public override async Task BeforeCombatStart()
     {
-        if (MulexThreeLeafClover.IsChestDue(runState))
-            __result = TreasureOnly;
-    }
-}
+        if (!IsUnknownRoom || Owner.Creature.CombatState is not { } combat)
+            return;
 
-[HarmonyPatch(typeof(UnknownMapPointOdds), nameof(UnknownMapPointOdds.Roll))]
-internal static class ThreeLeafCloverFirstRunPatch
-{
-    [HarmonyPostfix]
-    private static void ApplyToScriptedFirstRunRoom(IRunState runState, ref RoomType __result)
-    {
-        // The first-run tutorial can return before invoking the relic hooks.
-        if (__result != RoomType.Treasure && runState.Players.Count > 1 &&
-            runState.UnlockState.NumberOfRuns == 0 && MulexThreeLeafClover.IsChestDue(runState))
+        Flash();
+        var context = new ThrowingPlayerChoiceContext();
+        foreach (var enemy in combat.Enemies.ToArray())
         {
-            __result = RoomType.Treasure;
+            await PowerCmd.Remove<ArtifactPower>(enemy);
+            await PowerCmd.Apply<WeakPower>(context, enemy, 1m, Owner.Creature, null);
+            await PowerCmd.Apply<VulnerablePower>(context, enemy, 1m, Owner.Creature, null);
         }
+    }
+
+    public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
+    {
+        if (!IsUnknownRoom || room is not CombatRoom)
+            return false;
+
+        // Each Clover contributes a separate reward to every player's combat rewards.
+        rewards.Add(new GoldReward(BonusGold, player));
+        return true;
     }
 }
 

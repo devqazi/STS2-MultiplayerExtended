@@ -1,6 +1,6 @@
 # Multiplayer Extended
 
-Multiplayer Extended is a Slay the Spire 2 co-op mod that adds nine multiplayer-only colorless cards, eleven shared-pool relics, and four Neow options.
+Multiplayer Extended is a Slay the Spire 2 co-op mod that adds nine multiplayer-only colorless cards, twelve shared-pool relics, and four Neow options.
 
 ## Installation
 
@@ -11,8 +11,8 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 - **Hold the Line**: Cost 3(2). All allies gain 6 Plating. All enemies gain 1 Strength. Exhaust.
 - **Incite**: Cost 2(1). Add Replay 3 to a random eligible card in another player's hand. Exhaust.
 - **Inspire**: Cost 0. Another player draws 3 cards. Exhaust (removed when upgraded).
-- **Lich's Favor**: Cost 1. Lose 9(7) HP. Another player gains 2 Intangible.
-- **Savior**: Cost 9(7). Another player gains 7 Regen. Costs 2 less for every 17 HP you are missing. Exhaust.
+- **Lich's Favor**: Cost 1. Lose 9(7) HP. Another player gains 2 Intangible. Exhaust.
+- **Savior**: Cost 9(7). Another player gains 7 Regen. Costs 2 less for every 9 HP you are missing. Exhaust.
 - **Misdirection**: Cost 1. Move up to 2(3) cards from your draw pile into another player's hand.
 - **Silk Threads**: Cost 1. Gain 7(9) Block. Increase this card's Block by 3 for this combat and give it to a random ally.
 - **Splinters**: Cost 2. Exhaust another player's hand. Deal 7(9) damage to all enemies for each card Exhausted this way.
@@ -20,26 +20,27 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 
 ## Shared-pool relics
 
-- **Copper Ladle** fills every player's empty potion slots with random potions on pickup.
-- **Feeder** gives 3 Regen to the living ally with the lowest current HP at the start of combat.
-- **Fine Parchment** lets you choose a card in your deck on pickup. Each other player adds a copy to their deck.
-- **Gift Box** gives each ally a random relic on pickup.
-- **Matchsticks** counts card plays across all allies. Every 12th ally play adds a copy of that card to your hand. The copy costs 1 less Energy for the combat.
-- **PineCone** gives a random ally 2 Energy at the start of your turn and gives you 1 Tender at the start of combat.
-- **Pliers** gives you 2 Strength each time an ally takes 12 or more unblocked damage from a single hit.
-- **Rusty Egg** enchants a chosen Attack in your deck with Reckless on pickup.
-- **Shotgun Shell** plays every 24th Attack the team plays one extra time.
-- **Slinky** enchants a chosen Attack or Skill in your deck with Bouncy on pickup.
-- **Wild Berries** reduces every player's Max HP by 7 on pickup, to a minimum of 1, then heals everyone to full.
+- **Ash Mortar** Each time an ally Exhausts 3 cards in a single turn, a random card in your Hand is free this turn.
+- **Copper Ladle** Lose a potion slot. Fill everyone's empty potion slots with Entropic Brew.
+- **Feeder** At the start of combat, Player with least amount of HP gains 3 Regen.
+- **Fine Parchment** Upon pickup choose a card in your deck. Allies receive a copy of it.
+- **Gift Box** Upon pickup, the ally with the least Gold obtains 3 random relics.
+- **Matchsticks** While you have less than 25 HP, you have 1 Strength for every 3 cards exhausted by allies this combat.
+- **PineCone** At the start of your turn gain 3 Poison and all players gain 1 energy.
+- **Pliers** Whenever an ally takes 12 or more unblocked damage from a single hit, gain 2 Strength.
+- **Rusty Egg** Upon pickup, enchant an Attack in your Deck with Reckless.
+- **Shotgun Shell** Every 24th Attack played by the team is played an extra time.
+- **Slinky** Upon pickup, enchant an Attack or Skill without Exhaust in your Deck with Bouncy.
+- **Wild Berries** Upon pickup lose 12 Max HP, then everyone heals to full.
 
 ## Neow options
 
-- **Three Leaf Clover** is a positive option in multiplayer runs. Every third question-mark room the team enters is a Treasure Chest. The count carries across acts, and extra copies have no additional effect.
-- **Gold Brick** gives every player 150 Gold on pickup. The next shop you visit offers five fewer randomly chosen items.
-- **Neow's Bargain** is a positive option in multiplayer runs. Upon pickup, gain 25 Gold. Other players gain 2 random relics.
-- **Neow's Vengeance** adds **Neow's Wrath** to your deck. This 3-Energy Attack deals 24 damage plus 1 for each time anyone lost HP that combat. Upgrading it adds Retain.
+- **Three Leaf Clover** Enemies in ? Rooms start with Weak and Vulnerable and drop 50 additionl gold reward.
+- **Gold Brick** Upon pickup, all players gain 150 Gold. The next shop you visit offers 5 fewer items.
+- **Neow's Bargain** Upon pickup, gain 25 Gold. Other players gain 2 random relics.
+- **Neow's Vengeance** Upon pickup, add Neow's Wrath to your deck.
 
 ## Enchantments
 
-- **Bouncy** puts the card into a random ally's draw pile after you play it.
-- **Reckless** triples the card's damage and deals 3 damage to a random living ally when you play it.
+- **Bouncy** After playing this card, if it would not Exhaust, put it into a random ally's Draw Pile.
+- **Reckless** This card's attack damage is tripled. A random enemy performs its intent immediately.

@@ -13,7 +13,7 @@ namespace MultiplayerExtedned.MultiplayerExtednedCode.Cards;
 public sealed class MulexSavior : CardModel
 {
     private const int DiscountPerStep = 2;
-    private const int MissingHpPerStep = 17;
+    private const int MissingHpPerStep = 9;
 
     public MulexSavior() : base(9, CardType.Skill, CardRarity.Rare, TargetType.AnyAlly)
     {

@@ -29,15 +29,14 @@ public sealed class MulexFeeder : RelicModel
         if (owner.CombatState is not { } combat)
             return;
 
-        var ally = combat.GetTeammatesOf(owner)
-            .Where(creature => creature != owner && creature.IsPlayer && creature.IsAlive)
-            .OrderBy(creature => creature.CurrentHp)
-            .FirstOrDefault();
-        if (ally is null)
+        var target = combat.PlayerCreatures
+            .Where(creature => creature.IsAlive)
+            .MinBy(creature => creature.CurrentHp);
+        if (target is null)
             return;
 
         Flash();
-        await PowerCmd.Apply<RegenPower>(new ThrowingPlayerChoiceContext(), ally,
+        await PowerCmd.Apply<RegenPower>(new ThrowingPlayerChoiceContext(), target,
             DynamicVars[nameof(RegenPower)].BaseValue, owner, null);
     }
 }

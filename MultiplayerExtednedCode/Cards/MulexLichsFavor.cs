@@ -19,6 +19,7 @@ public sealed class MulexLichsFavor : CardModel
     public override string PortraitPath => "res://MultiplayerExtedned/images/cards/lichs_favor.png";
     protected override string PortraitPngPath => "res://MultiplayerExtedned/images/cards/lichs_favor_large.png";
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(9), new PowerVar<IntangiblePower>(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<IntangiblePower>()];
 

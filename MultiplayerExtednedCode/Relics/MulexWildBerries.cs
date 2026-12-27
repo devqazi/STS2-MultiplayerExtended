@@ -21,14 +21,14 @@ public sealed class MulexWildBerries : RelicModel
 
     public override async Task AfterObtained()
     {
-        var choiceContext = new ThrowingPlayerChoiceContext();
+        var owner = Owner.Creature;
+        int maxHpLoss = Math.Clamp(owner.MaxHp - 1, 0, 12);
+        if (maxHpLoss > 0)
+            await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), owner, maxHpLoss, null);
+
         foreach (var player in Owner.RunState.Players)
         {
             var creature = player.Creature;
-            int maxHpLoss = Math.Clamp(creature.MaxHp - 1, 0, 7);
-            if (maxHpLoss > 0)
-                await CreatureCmd.LoseMaxHp(choiceContext, creature, maxHpLoss, null);
-
             int missingHp = creature.MaxHp - creature.CurrentHp;
             if (missingHp > 0)
                 await CreatureCmd.Heal(creature, missingHp);

@@ -63,7 +63,9 @@ public sealed class MulexAshMortar : RelicModel
         if (freeCard is not null)
         {
             Flash();
-            freeCard.SetToFreeThisTurn();
+            // Keep both discounts if the card returns to hand this turn.
+            freeCard.EnergyCost.SetThisTurn(0);
+            freeCard.SetStarCostThisTurn(0);
         }
 
         return Task.CompletedTask;
