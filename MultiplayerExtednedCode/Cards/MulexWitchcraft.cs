@@ -29,17 +29,41 @@ public sealed class MulexWitchcraft : CardModel
             if (card.Enchantment is not null)
                 continue;
 
-            var compatible = ModelDb.DebugEnchantments
-                .Where(enchantment => enchantment is not DeprecatedEnchantment && enchantment.CanEnchant(card))
+            var compatible = GetEnchantments(card)
+                .Where(option => option.Enchantment.CanEnchant(card))
                 .ToArray();
             if (compatible.Length == 0)
                 continue;
 
-            var selected = compatible[rng.NextInt(compatible.Length)];
-            CardCmd.Enchant(selected.ToMutable(), card, 1);
+            var (enchantment, amount) = compatible[rng.NextInt(compatible.Length)];
+            CardCmd.Enchant(enchantment.ToMutable(), card, amount);
         }
 
         return Task.CompletedTask;
+    }
+
+    private static IEnumerable<(EnchantmentModel Enchantment, int Amount)> GetEnchantments(CardModel card)
+    {
+        if (card.Type is not (CardType.Attack or CardType.Skill or CardType.Power))
+            yield break;
+
+        yield return (ModelDb.Enchantment<Adroit>(), 3);
+        yield return (ModelDb.Enchantment<Swift>(), 2);
+        yield return (ModelDb.Enchantment<Steady>(), 1);
+        yield return (ModelDb.Enchantment<PerfectFit>(), 1);
+
+        if (card.Type == CardType.Attack)
+        {
+            yield return (ModelDb.Enchantment<Vigorous>(), 5);
+            yield return (ModelDb.Enchantment<Sharp>(), 3);
+            yield return (ModelDb.Enchantment<Instinct>(), 1);
+            yield return (ModelDb.Enchantment<Corrupted>(), 1);
+            yield return (ModelDb.Enchantment<Momentum>(), 3);
+        }
+        else if (card.Type == CardType.Skill && card.GainsBlock)
+        {
+            yield return (ModelDb.Enchantment<Nimble>(), 3);
+        }
     }
 
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
