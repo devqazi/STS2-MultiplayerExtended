@@ -1,6 +1,6 @@
 # Multiplayer Extended
 
-Multiplayer Extended is a Slay the Spire 2 co-op mod that adds nine multiplayer-only colorless cards, twelve shared-pool relics, and four Neow options.
+Multiplayer Extended is a Slay the Spire 2 co-op mod that adds fourteen multiplayer-only colorless cards, twelve shared-pool relics, and four Neow options.
 
 ## Installation
 
@@ -17,6 +17,11 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 - **Silk Threads**: Cost 1. Gain 7(9) Block. Increase this card's Block by 3 for this combat and give it to a random ally.
 - **Splinters**: Cost 2. Exhaust another player's hand. Deal 7(9) damage to all enemies for each card Exhausted this way.
 - **Witchcraft**: Cost 2(1). Apply a random Enchantment to each eligible card in another player's hand. Exhaust.
+- **Splurge**: Cost 1(0). At the start of your turn, a random player spends 5 Gold to gain 1 Energy.
+- **Overkill**: Cost 3. Play all attacks from everyone's Hand. Add 3(2) Dazed into everyone's Draw Pile.
+- **Bloodbath**: Cost 2(1). A random player loses 3 HP. Deal 7 damage to all enemies. Repeat until someone dies.
+- **Final Blow**: Cost 1(0). Ethereal. The player or enemy with the lowest HP dies.
+- **Ludomania**: Cost 3. (Retain) All players fill their hand with random colorless cards.
 
 ## Shared-pool relics
 

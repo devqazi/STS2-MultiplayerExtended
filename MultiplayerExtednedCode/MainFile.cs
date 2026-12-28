@@ -27,6 +27,11 @@ public partial class MainFile : Node
         ModHelper.AddModelToPool<ColorlessCardPool, MulexInspire>();
         ModHelper.AddModelToPool<ColorlessCardPool, MulexLichsFavor>();
         ModHelper.AddModelToPool<ColorlessCardPool, MulexWitchcraft>();
+        ModHelper.AddModelToPool<ColorlessCardPool, MulexSplurge>();
+        ModHelper.AddModelToPool<ColorlessCardPool, MulexOverkill>();
+        ModHelper.AddModelToPool<ColorlessCardPool, MulexBloodbath>();
+        ModHelper.AddModelToPool<ColorlessCardPool, MulexFinalBlow>();
+        ModHelper.AddModelToPool<ColorlessCardPool, MulexLudomania>();
         ModHelper.AddModelToPool<EventCardPool, MulexNeowsWrath>();
         ModHelper.AddModelToPool<SharedRelicPool, MulexFineParchment>();
         ModHelper.AddModelToPool<SharedRelicPool, MulexPinecone>();
