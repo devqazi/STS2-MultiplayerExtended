@@ -8,7 +8,7 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 
 ## Cards
 
-- **Hold the Line**: Cost 3(2). All allies gain 6 Plating. All enemies gain 1 Strength. Exhaust.
+- **Hold the Line**: Cost 2. Discard 3(5) cards. All players gain Plating equal to the discarded cards' total energy cost. Exhaust.
 - **Incite**: Cost 2(1). Add Replay 3 to a random eligible card in another player's hand. Exhaust.
 - **Inspire**: Cost 0. Another player draws 3 cards. Exhaust (removed when upgraded).
 - **Lich's Favor**: Cost 1. Lose 9(7) HP. Another player gains 2 Intangible. Exhaust.
@@ -18,9 +18,9 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 - **Splinters**: Cost 2. Exhaust another player's hand. Deal 7(9) damage to all enemies for each card Exhausted this way.
 - **Witchcraft**: Cost 2(1). Apply a random Enchantment to each eligible card in another player's hand. Exhaust.
 - **Splurge**: Cost 1(0). At the start of your turn, a random player spends 5 Gold to gain 1 Energy.
-- **Overkill**: Cost 3. Play all attacks from everyone's Hand. Add 3(2) Dazed into everyone's Draw Pile.
-- **Bloodbath**: Cost 2(1). A random player loses 3 HP. Deal 7 damage to all enemies. Repeat until someone dies.
-- **Final Blow**: Cost 1(0). Ethereal. The player or enemy with the lowest HP dies.
+- **Overkill**: Cost 3. Play all attacks from everyone's Hand. Add 5(3) Dazed into your Draw Pile.
+- **Bloodbath**: Cost 1. A random player loses 3 HP. All enemies lose 7(9) HP. Repeat until someone dies.
+- **Final Blow**: Cost 2(1). The player or enemy with the lowest HP dies. Exhaust.
 - **Ludomania**: Cost 3. (Retain) All players fill their hand with random colorless cards.
 
 ## Shared-pool relics

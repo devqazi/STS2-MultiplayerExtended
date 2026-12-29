@@ -7,14 +7,14 @@ namespace MultiplayerExtedned.MultiplayerExtednedCode.Cards;
 
 public sealed class MulexFinalBlow : CardModel
 {
-    public MulexFinalBlow() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+    public MulexFinalBlow() : base(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
     }
 
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     public override string PortraitPath => "res://MultiplayerExtedned/images/cards/final_blow.png";
     protected override string PortraitPngPath => "res://MultiplayerExtedned/images/cards/final_blow_large.png";
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -18,7 +18,7 @@ public sealed class MulexOverkill : CardModel
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     public override string PortraitPath => "res://MultiplayerExtedned/images/cards/overkill.png";
     protected override string PortraitPngPath => "res://MultiplayerExtedned/images/cards/overkill_large.png";
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(5)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Dazed>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -41,19 +41,16 @@ public sealed class MulexOverkill : CardModel
             await CardCmd.AutoPlay(choiceContext, attack, null);
         }
 
-        foreach (var player in combat.Players.Where(p => p.Creature.IsAlive))
+        for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
         {
-            for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
-            {
-                if (CombatManager.Instance.IsOverOrEnding)
-                    return;
+            if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+                return;
 
-                var dazed = combat.CreateCard<Dazed>(player);
-                CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(
-                    dazed, PileType.Draw, Owner, CardPilePosition.Random));
-            }
+            var dazed = combat.CreateCard<Dazed>(Owner);
+            CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(
+                dazed, PileType.Draw, Owner, CardPilePosition.Random));
         }
     }
 
-    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(-1);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(-2);
 }

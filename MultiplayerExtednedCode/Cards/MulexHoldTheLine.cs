@@ -1,4 +1,5 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,7 +12,7 @@ namespace MultiplayerExtedned.MultiplayerExtednedCode.Cards;
 
 public sealed class MulexHoldTheLine : CardModel
 {
-    public MulexHoldTheLine() : base(3, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
+    public MulexHoldTheLine() : base(2, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
     {
     }
 
@@ -21,10 +22,9 @@ public sealed class MulexHoldTheLine : CardModel
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     public override string PortraitPath => "res://MultiplayerExtedned/images/cards/hold_the_line.png";
     protected override string PortraitPngPath => "res://MultiplayerExtedned/images/cards/hold_the_line_large.png";
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<PlatingPower>(6), new PowerVar<StrengthPower>(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<StrengthPower>()];
+        [HoverTipFactory.FromPower<PlatingPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -33,13 +33,22 @@ public sealed class MulexHoldTheLine : CardModel
         if (combat is null)
             return;
 
-        await PowerCmd.Apply<PlatingPower>(choiceContext, combat.Allies.Where(ally => ally.IsAlive),
-            DynamicVars[nameof(PlatingPower)].BaseValue, caster, this);
-        await PowerCmd.Apply<StrengthPower>(choiceContext, combat.Enemies.Where(enemy => enemy.IsAlive),
-            DynamicVars.Strength.BaseValue, caster, this);
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, DynamicVars.Cards.IntValue);
+        var cards = (await CardSelectCmd.FromHandForDiscard(choiceContext, Owner, prefs, null, this)).ToArray();
+
+        // Capture hand costs before discard effects can change them.
+        var plating = cards.Sum(card => card.EnergyCost.CostsX
+            ? 0
+            : Math.Max(0, card.EnergyCost.GetWithModifiers(CostModifiers.All)));
+        await CardCmd.Discard(choiceContext, cards);
+
+        if (plating > 0)
+            await PowerCmd.Apply<PlatingPower>(choiceContext,
+                combat.Players.Select(player => player.Creature).Where(creature => creature.IsAlive),
+                plating, caster, this);
     }
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(2);
 }
 
 [HarmonyPatch(typeof(ModelDb), nameof(ModelDb.Init))]
