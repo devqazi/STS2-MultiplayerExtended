@@ -25,10 +25,10 @@ public sealed class MulexSplurge : CardModel
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<MulexSplurgePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<MulexSplurgePower>(choiceContext, Owner.Creature, DynamicVars.Energy.BaseValue, Owner.Creature, this);
     }
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgrade() => DynamicVars.Energy.UpgradeValueBy(1m);
 }
 
 public sealed class MulexSplurgePower : PowerModel
@@ -42,17 +42,14 @@ public sealed class MulexSplurgePower : PowerModel
         if (player != Owner.Player || Owner.CombatState is not { } combat)
             return;
 
-        for (int i = 0; i < Amount; i++)
-        {
-            var buyers = combat.Players.Where(p => p.Creature.IsAlive && p.Gold >= MulexSplurge.Price).ToArray();
-            if (buyers.Length == 0)
-                return;
+        var buyers = combat.Players.Where(p => p.Creature.IsAlive && p.Gold >= MulexSplurge.Price).ToArray();
+        if (buyers.Length == 0)
+            return;
 
-            var buyer = player.RunState.Rng.CombatTargets.NextItem(buyers)!;
-            Flash();
-            await PlayerCmd.LoseGold(MulexSplurge.Price, buyer);
-            await PlayerCmd.GainEnergy(1, buyer);
-        }
+        var buyer = player.RunState.Rng.CombatTargets.NextItem(buyers)!;
+        Flash();
+        await PlayerCmd.LoseGold(MulexSplurge.Price, buyer);
+        await PlayerCmd.GainEnergy(Amount, buyer);
     }
 }
 

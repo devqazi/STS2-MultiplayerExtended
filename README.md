@@ -17,9 +17,9 @@ Download the release ZIP and extract the `MultiplayerExtedned` folder into your 
 - **Silk Threads**: Cost 1. Gain 7(9) Block. Increase this card's Block by 3 for this combat and give it to a random ally.
 - **Splinters**: Cost 2. Exhaust another player's hand. Deal 7(9) damage to all enemies for each card Exhausted this way.
 - **Witchcraft**: Cost 2(1). Apply a random Enchantment to each eligible card in another player's hand. Exhaust.
-- **Splurge**: Cost 1(0). At the start of your turn, a random player spends 5 Gold to gain 1 Energy.
+- **Splurge**: Cost 1. At the start of your turn, a random player spends 5 Gold to gain 1(2) Energy.
 - **Overkill**: Cost 3. Play all attacks from everyone's Hand. Add 5(3) Dazed into your Draw Pile.
-- **Bloodbath**: Cost 1. A random player loses 3 HP. All enemies lose 7(9) HP. Repeat until someone dies.
+- **Bloodbath**: Cost 1. A random player loses 3 HP. Deal 9(12) damage to all enemies. Repeat until someone dies.
 - **Final Blow**: Cost 2(1). The player or enemy with the lowest HP dies. Exhaust.
 - **Ludomania**: Cost 3. (Retain) All players fill their hand with random colorless cards.
 

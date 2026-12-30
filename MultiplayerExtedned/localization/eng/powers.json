@@ -1,5 +1,5 @@
 {
   "MULEX_SPLURGE_POWER.title": "Splurge",
   "MULEX_SPLURGE_POWER.description": "At the start of your turn, a random player spends 5 [gold]Gold[/gold] to gain {energyPrefix:energyIcons(1)}.",
-  "MULEX_SPLURGE_POWER.smartDescription": "At the start of your turn, a random player spends 5 [gold]Gold[/gold] to gain {energyPrefix:energyIcons(1)}. This happens [blue]{Amount}[/blue] {Amount:plural:time|times}."
+  "MULEX_SPLURGE_POWER.smartDescription": "At the start of your turn, a random player spends 5 [gold]Gold[/gold] to gain {Amount:energyIcons()}."
 }

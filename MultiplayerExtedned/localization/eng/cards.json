@@ -4,7 +4,7 @@
   "MULEX_OVERKILL.title": "Overkill",
   "MULEX_OVERKILL.description": "Play all attacks from everyone's Hand.\nAdd {Cards:inverseDiff()} [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].",
   "MULEX_BLOODBATH.title": "Bloodbath",
-  "MULEX_BLOODBATH.description": "A random player loses {HpLoss:inverseDiff()} HP.\nAll enemies lose {EnemyHpLoss:diff()} HP.\nRepeat until someone dies.",
+  "MULEX_BLOODBATH.description": "A random player loses {HpLoss:inverseDiff()} HP.\nDeal {Damage:diff()} damage to all enemies.\nRepeat until someone dies.",
   "MULEX_FINAL_BLOW.title": "Final Blow",
   "MULEX_FINAL_BLOW.description": "The player or enemy with the lowest HP dies.",
   "MULEX_LUDOMANIA.title": "Ludomania",
